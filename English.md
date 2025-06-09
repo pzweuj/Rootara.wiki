@@ -12,6 +12,8 @@ services:
     command: /bin/bash /app/init.sh
     volumes:
       - ./data:/data
+    environment:
+      - ROOTARA_API_KEY=rootara_api_key_default_001              # API key
     restart: unless-stopped
   frontend:
     image: ghcr.io/pzweuj/rootara:latest
@@ -23,7 +25,7 @@ services:
       - ADMIN_EMAIL=admin@rootara.app                            # Set login account email
       - ADMIN_PASSWORD=rootara123                                # Set login password
       - JWT_SECRET=rootara_jwt_secret                            # JWT secret
-      - ROOTARA_BACKEND_API_KEY=rootara_api_key_default_001      # API key
+      - ROOTARA_BACKEND_API_KEY=rootara_api_key_default_001      # Should be consistent with ROOTARA_API_KEY
       - ROOTARA_BACKEND_URL=http://backend:8000                  # Do not modify
       - NODE_ENV=production                                      # Do not modify
       - NEXT_TELEMETRY_DISABLED=1                                # Do not modify
